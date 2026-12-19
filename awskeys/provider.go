@@ -72,30 +72,19 @@ func (p *Provider) Key(ctx context.Context, version uint16) (fpe.Key, error) {
 
 	secret, err := p.fetchSecret(ctx)
 	if err != nil {
-		return fpe.Key{}, fmt.Errorf(
-			"fetch secret for key version %d: %w",
-			version,
-			err,
-		)
+		return fpe.Key{}, fmt.Errorf("fetch secret for key version %d: %w", version, err)
 	}
 
 	entry, ok := secret.KeyMap[fmt.Sprintf("%d", version)]
 	if !ok {
 		p.invalidateSecretCache()
 
-		return fpe.Key{}, fmt.Errorf(
-			"key version %d not found in secret",
-			version,
-		)
+		return fpe.Key{}, fmt.Errorf("key version %d not found in secret", version)
 	}
 
 	keyBytes, err := p.decryptKey(ctx, entry)
 	if err != nil {
-		return fpe.Key{}, fmt.Errorf(
-			"decrypt key version %d: %w",
-			version,
-			err,
-		)
+		return fpe.Key{}, fmt.Errorf("decrypt key version %d: %w", version, err)
 	}
 
 	return fpe.Key{

@@ -16,17 +16,12 @@ type integrationKeyProvider struct {
 	keyCalls     atomic.Int32
 }
 
-func (p *integrationKeyProvider) CurrentVersion(
-	ctx context.Context,
-) (uint16, error) {
+func (p *integrationKeyProvider) CurrentVersion(ctx context.Context) (uint16, error) {
 	p.versionCalls.Add(1)
 	return p.version, nil
 }
 
-func (p *integrationKeyProvider) Key(
-	ctx context.Context,
-	version uint16,
-) (Key, error) {
+func (p *integrationKeyProvider) Key(ctx context.Context, version uint16) (Key, error) {
 	p.keyCalls.Add(1)
 
 	return Key{

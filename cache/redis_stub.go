@@ -5,7 +5,7 @@ package cache
 import (
 	"context"
 
-	"github.com/fpe-tooling/fpe"
+	fpe "github.com/gopherbytes/gopher-fpe"
 )
 
 type Redis struct{}

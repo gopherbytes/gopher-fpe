@@ -189,19 +189,10 @@ func (s *Service) Encrypt(ctx context.Context, values []string, opts EncryptOpti
 
 	version, err := s.keys.CurrentVersion(ctx)
 	if err != nil {
-		return nil, WrapError(
-			ErrKeyUnavailable,
-			"unable to obtain current key version",
-			err,
-		)
+		return nil, err
 	}
 
-	cipher, err := s.getCipher(
-		ctx,
-		version,
-		radix,
-		opts.Tweak,
-	)
+	cipher, err := s.getCipher(ctx, version, radix, opts.Tweak)
 	if err != nil {
 		return nil, err
 	}
@@ -211,11 +202,7 @@ func (s *Service) Encrypt(ctx context.Context, values []string, opts EncryptOpti
 	for i, value := range values {
 		encrypted, err := cipher.Encrypt(value)
 		if err != nil {
-			return nil, WrapError(
-				ErrEncrypt,
-				"encryption failed",
-				err,
-			)
+			return nil, err
 		}
 
 		result[i] = encrypted
